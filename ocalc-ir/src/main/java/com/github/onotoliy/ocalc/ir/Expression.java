@@ -10,7 +10,7 @@ public interface Expression {
     /**
      * Вычисляет выражение.
      *
-     * @param visitor
+     * @param visitor Узел.
      * @return Результат вычисления.
      */
     BigDecimal evaluate(IrVisitor visitor);

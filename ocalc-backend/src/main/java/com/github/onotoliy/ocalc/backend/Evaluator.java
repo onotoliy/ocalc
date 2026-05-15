@@ -10,7 +10,17 @@ import com.github.onotoliy.ocalc.ir.SubtractExpression;
 
 import java.math.BigDecimal;
 
+/**
+ * Класс описывающий вычисление выражения.
+ */
 public final class Evaluator implements IrVisitor {
+
+    /**
+     * Конструктор.
+     */
+    public Evaluator() {
+
+    }
 
     @Override
     public BigDecimal evaluate(final Expression expr) {

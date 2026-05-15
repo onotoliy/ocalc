@@ -12,9 +12,16 @@ import com.github.onotoliy.ocalc.ir.SubtractExpression;
 import java.math.BigDecimal;
 
 /**
- * Посетитель, строящий IR из дерева разбора ANTLR.
+ * Класс строящий IR из дерева разбора ANTLR.
  */
 public final class IrBuilder extends ExpressionBaseVisitor<Expression> {
+
+    /**
+     * Конструктор.
+     */
+    public IrBuilder() {
+
+    }
 
     @Override
     public Expression visitExpr(final ExpressionParser.ExprContext ctx) {

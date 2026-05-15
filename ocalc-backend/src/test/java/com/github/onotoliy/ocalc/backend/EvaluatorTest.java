@@ -1,14 +1,6 @@
 package com.github.onotoliy.ocalc.backend;
 
-import com.github.onotoliy.ocalc.antlr.ExpressionLexer;
-import com.github.onotoliy.ocalc.antlr.ExpressionParser;
-import com.github.onotoliy.ocalc.frontend.IrBuilder;
-import com.github.onotoliy.ocalc.ir.Expression;
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.BaseErrorListener;
-import org.antlr.v4.runtime.Recognizer;
-import org.antlr.v4.runtime.RecognitionException;
+import com.github.onotoliy.ocalc.frontend.IrParser;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,25 +19,7 @@ class EvaluatorTest {
     }
 
     private BigDecimal evaluate(String input) {
-        ExpressionLexer lexer = new ExpressionLexer(CharStreams.fromString(input));
-        lexer.removeErrorListeners();
-        lexer.addErrorListener(new BaseErrorListener() {
-            @Override
-            public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
-                throw new IllegalArgumentException("Syntax error: " + msg);
-            }
-        });
-        CommonTokenStream tokens = new CommonTokenStream(lexer);
-        ExpressionParser parser = new ExpressionParser(tokens);
-        parser.removeErrorListeners();
-        parser.addErrorListener(new BaseErrorListener() {
-            @Override
-            public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
-                throw new IllegalArgumentException("Syntax error: " + msg);
-            }
-        });
-        Expression ir = new IrBuilder().visit(parser.expr());
-        return evaluator.evaluate(ir);
+        return evaluator.evaluate(new IrParser().parse(input));
     }
 
     @Test

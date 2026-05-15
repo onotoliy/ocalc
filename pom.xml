@@ -85,7 +85,7 @@
                     </dependencies>
                     <configuration>
                         <configLocation>sun_checkstyle.xml</configLocation>
-                        <failsOnError>false</failsOnError>
+                        <failsOnError>true</failsOnError>
                         <consoleOutput>true</consoleOutput>
                         <excludes>
                             **/target/generated-sources/**
@@ -109,8 +109,14 @@
                     <version>3.6.3</version>
 
                     <configuration>
-                        <failOnError>false</failOnError>
+                        <failOnError>true</failOnError>
                         <doclint>all</doclint>
+                        <excludes>
+                            **/target/generated-sources/**
+                        </excludes>
+                        <sourcepath>
+                            ${project.build.sourceDirectory}
+                        </sourcepath>
                     </configuration>
 
                     <executions>
